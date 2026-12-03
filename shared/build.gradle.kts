@@ -74,6 +74,9 @@ kotlin {
             implementation(libs.ktor.serializationKotlinxJson)
             implementation(libs.sqldelight.runtime)
             implementation(libs.sqldelight.coroutines)
+            implementation(libs.koin.core)
+            implementation(libs.koin.compose)
+            implementation(libs.koin.composeViewmodel)
         }
         jvmMain.dependencies {
             implementation(libs.ktor.clientOkhttp)
@@ -81,6 +84,12 @@ kotlin {
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
+            implementation(libs.kotlinx.coroutinesTest)
+            implementation(libs.compose.uiTest)
+            implementation(libs.koin.test)
+        }
+        jvmTest.dependencies {
+            implementation(compose.desktop.currentOs)
         }
     }
 }

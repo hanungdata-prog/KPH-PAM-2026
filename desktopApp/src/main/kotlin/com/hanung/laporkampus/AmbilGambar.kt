@@ -12,7 +12,6 @@ import com.hanung.laporkampus.ai.AsistenPalsu
 import com.hanung.laporkampus.data.PenyimpananLaporan
 import com.hanung.laporkampus.ui.asisten.AsistenViewModel
 import com.hanung.laporkampus.ui.asisten.LayarAsisten
-import com.hanung.laporkampus.data.Wadah
 import com.hanung.laporkampus.data.lokal.DriverFactory
 import com.hanung.laporkampus.ui.LayarUtama
 import com.hanung.laporkampus.ui.daftar.DaftarUiState
@@ -51,10 +50,9 @@ fun main(args: Array<String>) {
 suspend fun ambilSemua(pilihan: Set<String>) {
     fun mau(nama: String) = pilihan.isEmpty() || nama in pilihan
 
-    Wadah.siapkan(DriverFactory(berkas = null))
     val contoh = PenyimpananLaporan(buatContohLaporan(20))
 
-    if (mau("beranda")) simpanGambar("beranda") { App() }
+    if (mau("beranda")) simpanGambar("beranda") { App(DriverFactory(berkas = null)) }
     if (mau("daftar-error")) simpanGambar("daftar-error") {
         LayarUtama(
             state = DaftarUiState.Error(pesanUntuk(java.net.UnknownHostException("jsonplaceholder.typicode.com"))),

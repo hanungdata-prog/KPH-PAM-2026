@@ -36,3 +36,11 @@ class ApiResep(private val client: HttpClient) {
     suspend fun cari(nama: String): List<MealDto> =
         client.get("$ALAMAT_API_RESEP/search.php") { parameter("s", nama) }.body<ResponsMeal>().meals.orEmpty()
 }
+
+interface SumberResep {
+    suspend fun cari(nama: String): List<Resep>
+}
+
+class SumberResepJaringan(private val api: ApiResep) : SumberResep {
+    override suspend fun cari(nama: String): List<Resep> = api.cari(nama).map { it.keResep() }
+}

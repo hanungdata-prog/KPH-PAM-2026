@@ -9,6 +9,8 @@ fun main(args: Array<String>) {
         "p7-offline" -> latihanOffline()
         "p8-gedung" -> latihanGedung()
         "p9-asisten" -> latihanAsisten()
-        else -> println("Pilih latihan: p2-coroutine, p2-flow, p2-network, p3-koleksi, p4-stateflow, p6-json, p7-offline, p8-gedung, p9-asisten")
+        "p10-tanpatest" -> latihanTanpaKotlinTest()
+        "p10-stacktrace" -> latihanStackTrace()
+        else -> println("Pilih latihan: p2-coroutine, p2-flow, p2-network, p3-koleksi, p4-stateflow, p6-json, p7-offline, p8-gedung, p9-asisten, p10-tanpatest, p10-stacktrace")
     }
 }
