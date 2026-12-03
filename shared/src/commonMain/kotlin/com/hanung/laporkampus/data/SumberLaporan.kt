@@ -1,7 +1,6 @@
 package com.hanung.laporkampus.data
 
 import com.hanung.laporkampus.data.jaringan.Api
-import com.hanung.laporkampus.data.jaringan.buatClient
 import com.hanung.laporkampus.data.jaringan.LaporanDto
 import com.hanung.laporkampus.data.jaringan.keLaporan
 import com.hanung.laporkampus.model.Laporan
@@ -20,5 +19,3 @@ class SumberLaporanJaringan(private val api: Api) : SumberLaporan {
         return hasil.keLaporan().copy(judul = judul, lokasi = lokasi)
     }
 }
-
-val sumberLaporan: SumberLaporan by lazy { SumberLaporanJaringan(Api(buatClient())) }

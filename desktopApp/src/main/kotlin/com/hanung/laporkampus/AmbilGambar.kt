@@ -7,7 +7,9 @@ import androidx.compose.ui.ImageComposeScene
 import androidx.compose.ui.unit.Density
 import com.hanung.laporkampus.data.buatContohLaporan
 import com.hanung.laporkampus.data.jaringan.pesanUntuk
-import com.hanung.laporkampus.data.penyimpananLaporan
+import com.hanung.laporkampus.data.PenyimpananLaporan
+import com.hanung.laporkampus.data.Wadah
+import com.hanung.laporkampus.data.lokal.DriverFactory
 import com.hanung.laporkampus.ui.LayarUtama
 import com.hanung.laporkampus.ui.daftar.DaftarUiState
 import com.hanung.laporkampus.ui.LayarProfil
@@ -45,10 +47,20 @@ fun main(args: Array<String>) {
 suspend fun ambilSemua(pilihan: Set<String>) {
     fun mau(nama: String) = pilihan.isEmpty() || nama in pilihan
 
+    Wadah.siapkan(DriverFactory(berkas = null))
+    val contoh = PenyimpananLaporan(buatContohLaporan(20))
+
     if (mau("beranda")) simpanGambar("beranda") { App() }
     if (mau("daftar-error")) simpanGambar("daftar-error") {
         LayarUtama(
             state = DaftarUiState.Error(pesanUntuk(java.net.UnknownHostException("jsonplaceholder.typicode.com"))),
+            onKlikLaporan = {},
+            onCobaLagi = {},
+        )
+    }
+    if (mau("offline")) simpanGambar("offline") {
+        LayarUtama(
+            state = DaftarUiState.Berhasil(contoh.daftar.value, pesanOffline = "Tidak ada koneksi internet"),
             onKlikLaporan = {},
             onCobaLagi = {},
         )
@@ -60,15 +72,14 @@ suspend fun ambilSemua(pilihan: Set<String>) {
             onKirim = {}, onKosongkan = {}, onBatal = {},
         )
     }
-    if (penyimpananLaporan.daftar.value.isEmpty()) penyimpananLaporan.ganti(buatContohLaporan(20))
     if (mau("detail")) simpanGambar("detail") {
-        LayarDetail(viewModel = DetailViewModel(3, penyimpananLaporan), onKembali = {})
+        LayarDetail(viewModel = DetailViewModel(3, contoh), onKembali = {})
     }
     if (mau("detail-kosong")) simpanGambar("detail-kosong") {
-        LayarDetail(viewModel = DetailViewModel(999, penyimpananLaporan), onKembali = {})
+        LayarDetail(viewModel = DetailViewModel(999, contoh), onKembali = {})
     }
     if (mau("riwayat")) simpanGambar("riwayat") {
-        LayarRiwayat(daftar = penyimpananLaporan.daftar.value, onKlikLaporan = {})
+        LayarRiwayat(daftar = contoh.daftar.value, onKlikLaporan = {})
     }
     if (mau("profil")) simpanGambar("profil") { LayarProfil() }
 }

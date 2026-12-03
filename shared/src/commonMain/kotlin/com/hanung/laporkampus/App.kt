@@ -9,6 +9,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -18,8 +19,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
-import com.hanung.laporkampus.data.penyimpananLaporan
-import com.hanung.laporkampus.data.sumberLaporan
+import com.hanung.laporkampus.data.Wadah
 import com.hanung.laporkampus.ui.daftar.DaftarViewModel
 import com.hanung.laporkampus.navigasi.RuteBeranda
 import com.hanung.laporkampus.navigasi.RuteDetail
@@ -49,7 +49,8 @@ fun App() {
         val nav = rememberNavController()
         val entri by nav.currentBackStackEntryAsState()
         val tujuan = entri?.destination
-        val daftar by penyimpananLaporan.daftar.collectAsStateWithLifecycle()
+        val aliranDaftar = remember { Wadah.repositori.pantauSemua() }
+        val daftar by aliranDaftar.collectAsStateWithLifecycle(emptyList())
         val diTab = daftarTab.any { tab -> tujuan?.hasRoute(tab.rute::class) == true }
 
         Scaffold(
@@ -79,7 +80,7 @@ fun App() {
                 modifier = Modifier.padding(jarak),
             ) {
                 composable<RuteBeranda> {
-                    val daftarViewModel = viewModel { DaftarViewModel(sumberLaporan, penyimpananLaporan) }
+                    val daftarViewModel = viewModel { DaftarViewModel(Wadah.repositori) }
                     val state by daftarViewModel.state.collectAsStateWithLifecycle()
                     LayarUtama(
                         state = state,
@@ -94,7 +95,7 @@ fun App() {
                     LayarProfil()
                 }
                 composable<RuteForm> {
-                    val formViewModel = viewModel { FormLaporanViewModel(sumberLaporan, penyimpananLaporan) }
+                    val formViewModel = viewModel { FormLaporanViewModel(Wadah.repositori, Wadah.draf) }
                     FormLaporanScreen(
                         viewModel = formViewModel,
                         onBatal = { nav.popBackStack() },
@@ -104,7 +105,7 @@ fun App() {
                 composable<RuteDetail> { entriDetail ->
                     val rute = entriDetail.toRoute<RuteDetail>()
                     val detailViewModel = viewModel(key = "detail-${rute.id}") {
-                        DetailViewModel(rute.id, penyimpananLaporan)
+                        DetailViewModel(rute.id, Wadah.repositori)
                     }
                     LayarDetail(viewModel = detailViewModel, onKembali = { nav.popBackStack() })
                 }

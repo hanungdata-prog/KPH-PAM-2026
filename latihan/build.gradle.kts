@@ -10,6 +10,8 @@ dependencies {
     implementation(libs.ktor.clientOkhttp)
     implementation(libs.ktor.clientContentNegotiation)
     implementation(libs.ktor.serializationKotlinxJson)
+    implementation(libs.sqldelight.sqliteDriver)
+    implementation(libs.sqldelight.coroutines)
 }
 
 application {

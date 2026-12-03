@@ -2,8 +2,9 @@ package com.hanung.laporkampus.ui.form
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.hanung.laporkampus.data.PenyimpananLaporan
-import com.hanung.laporkampus.data.SumberLaporan
+import com.hanung.laporkampus.data.DrafLaporan
+import com.hanung.laporkampus.data.PenyimpananDraf
+import com.hanung.laporkampus.data.RepositoriLaporan
 import com.hanung.laporkampus.data.jaringan.pesanUntuk
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,20 +27,37 @@ data class FormLaporanUiState(
 }
 
 class FormLaporanViewModel(
-    private val sumber: SumberLaporan,
-    private val penyimpanan: PenyimpananLaporan,
+    private val repositori: RepositoriLaporan,
+    private val draf: PenyimpananDraf,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(FormLaporanUiState())
     val state: StateFlow<FormLaporanUiState> = _state.asStateFlow()
 
-    fun ubahJudul(nilai: String) = _state.update { it.copy(judul = nilai) }
+    init {
+        viewModelScope.launch {
+            draf.ambil()?.let { tersimpan ->
+                _state.update { it.copy(judul = tersimpan.judul, lokasi = tersimpan.lokasi, deskripsi = tersimpan.deskripsi) }
+            }
+        }
+    }
 
-    fun ubahLokasi(nilai: String) = _state.update { it.copy(lokasi = nilai) }
+    fun ubahJudul(nilai: String) = ubahDanSimpan { it.copy(judul = nilai) }
 
-    fun ubahDeskripsi(nilai: String) = _state.update { it.copy(deskripsi = nilai) }
+    fun ubahLokasi(nilai: String) = ubahDanSimpan { it.copy(lokasi = nilai) }
 
-    fun kosongkan() = _state.update { FormLaporanUiState() }
+    fun ubahDeskripsi(nilai: String) = ubahDanSimpan { it.copy(deskripsi = nilai) }
+
+    fun kosongkan() {
+        _state.value = FormLaporanUiState()
+        viewModelScope.launch { draf.hapus() }
+    }
+
+    private fun ubahDanSimpan(ubah: (FormLaporanUiState) -> FormLaporanUiState) {
+        _state.update(ubah)
+        val sekarang = _state.value
+        viewModelScope.launch { draf.simpan(DrafLaporan(sekarang.judul, sekarang.lokasi, sekarang.deskripsi)) }
+    }
 
     fun kirim() {
         val sekarang = _state.value
@@ -47,12 +65,12 @@ class FormLaporanViewModel(
         _state.update { it.copy(sedangKirim = true, pesan = null) }
         viewModelScope.launch {
             try {
-                val laporan = sumber.kirim(
+                repositori.kirim(
                     judul = sekarang.judul.trim(),
                     lokasi = sekarang.lokasi.trim(),
                     deskripsi = sekarang.deskripsi.trim(),
                 )
-                penyimpanan.tambahLaporan(laporan)
+                draf.hapus()
                 _state.value = FormLaporanUiState(pesan = PESAN_TERKIRIM, terkirim = true)
             } catch (galat: Exception) {
                 _state.update { it.copy(sedangKirim = false, pesan = pesanUntuk(galat)) }

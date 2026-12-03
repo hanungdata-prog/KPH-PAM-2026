@@ -6,6 +6,7 @@ fun main(args: Array<String>) {
         "p3-koleksi" -> latihanKoleksi()
         "p4-stateflow" -> latihanStateFlow()
         "p6-json" -> latihanJson()
-        else -> println("Pilih latihan: p2-coroutine, p2-flow, p2-network, p3-koleksi, p4-stateflow, p6-json")
+        "p7-offline" -> latihanOffline()
+        else -> println("Pilih latihan: p2-coroutine, p2-flow, p2-network, p3-koleksi, p4-stateflow, p6-json, p7-offline")
     }
 }

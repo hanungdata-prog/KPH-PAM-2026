@@ -9,6 +9,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -37,12 +38,17 @@ fun LayarUtama(
             Text(state.pesan)
             Button(onClick = onCobaLagi) { Text("Coba lagi") }
         }
-        is DaftarUiState.Berhasil -> DaftarLaporan(state.daftar, onKlikLaporan, modifier)
+        is DaftarUiState.Berhasil -> DaftarLaporan(state.daftar, onKlikLaporan, modifier, state.pesanOffline)
     }
 }
 
 @Composable
-fun DaftarLaporan(daftar: List<Laporan>, onKlikLaporan: (Laporan) -> Unit, modifier: Modifier = Modifier) {
+fun DaftarLaporan(
+    daftar: List<Laporan>,
+    onKlikLaporan: (Laporan) -> Unit,
+    modifier: Modifier = Modifier,
+    pesanOffline: String? = null,
+) {
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(16.dp),
@@ -50,6 +56,11 @@ fun DaftarLaporan(daftar: List<Laporan>, onKlikLaporan: (Laporan) -> Unit, modif
     ) {
         item {
             SapaanPelapor(nama = "Hanung", jumlahLaporan = daftar.size)
+        }
+        if (pesanOffline != null) {
+            item {
+                Text("Mode offline: $pesanOffline. Menampilkan data terakhir.", color = MaterialTheme.colorScheme.error)
+            }
         }
         items(laporanAktif(daftar), key = { it.id }) { laporan ->
             KartuLaporan(laporan = laporan, onKlik = { onKlikLaporan(laporan) })
