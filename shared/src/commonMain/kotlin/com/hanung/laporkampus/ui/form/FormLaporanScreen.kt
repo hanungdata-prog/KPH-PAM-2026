@@ -10,6 +10,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -19,9 +20,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 fun FormLaporanScreen(
     viewModel: FormLaporanViewModel,
     onBatal: () -> Unit,
+    selesai: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    LaunchedEffect(state.terkirim) {
+        if (state.terkirim) selesai()
+    }
     IsiFormLaporan(
         state = state,
         onUbahJudul = viewModel::ubahJudul,

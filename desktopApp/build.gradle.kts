@@ -10,6 +10,7 @@ dependencies {
     implementation(project(":shared"))
     implementation(compose.desktop.currentOs)
     implementation(libs.kotlinx.coroutinesSwing)
+    implementation(libs.compose.material3)
 }
 
 compose.desktop {
@@ -21,4 +22,11 @@ compose.desktop {
             packageVersion = "1.0.0"
         }
     }
+}
+
+tasks.register<JavaExec>("ambilGambar") {
+    group = "laporkampus"
+    mainClass = "com.hanung.laporkampus.AmbilGambarKt"
+    classpath = sourceSets["main"].runtimeClasspath
+    workingDir = rootDir
 }

@@ -1,51 +1,105 @@
 package com.hanung.laporkampus
 
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import com.hanung.laporkampus.data.penyimpananLaporan
+import com.hanung.laporkampus.navigasi.RuteBeranda
+import com.hanung.laporkampus.navigasi.RuteDetail
+import com.hanung.laporkampus.navigasi.RuteForm
+import com.hanung.laporkampus.navigasi.RuteProfil
+import com.hanung.laporkampus.navigasi.RuteRiwayat
+import com.hanung.laporkampus.navigasi.pindahTab
+import com.hanung.laporkampus.ui.LayarProfil
+import com.hanung.laporkampus.ui.LayarRiwayat
 import com.hanung.laporkampus.ui.LayarUtama
+import com.hanung.laporkampus.ui.detail.DetailViewModel
+import com.hanung.laporkampus.ui.detail.LayarDetail
 import com.hanung.laporkampus.ui.form.FormLaporanScreen
 import com.hanung.laporkampus.ui.form.FormLaporanViewModel
+
+private data class Tab(val label: String, val simbol: String, val rute: Any)
+
+private val daftarTab = listOf(
+    Tab("Beranda", "🏠", RuteBeranda),
+    Tab("Riwayat", "📋", RuteRiwayat),
+    Tab("Profil", "👤", RuteProfil),
+)
 
 @Composable
 fun App() {
     MaterialTheme {
-        var bukaForm by rememberSaveable { mutableStateOf(false) }
+        val nav = rememberNavController()
+        val entri by nav.currentBackStackEntryAsState()
+        val tujuan = entri?.destination
         val daftar by penyimpananLaporan.daftar.collectAsStateWithLifecycle()
+        val diTab = daftarTab.any { tab -> tujuan?.hasRoute(tab.rute::class) == true }
 
-        if (bukaForm) {
-            val formViewModel = viewModel { FormLaporanViewModel(penyimpananLaporan) }
-            Scaffold(modifier = Modifier.safeContentPadding()) { jarak ->
-                FormLaporanScreen(
-                    viewModel = formViewModel,
-                    onBatal = { bukaForm = false },
-                    modifier = Modifier.padding(jarak),
-                )
-            }
-        } else {
-            Scaffold(
-                modifier = Modifier.safeContentPadding(),
-                floatingActionButton = {
-                    ExtendedFloatingActionButton(onClick = { bukaForm = true }) { Text("Buat Laporan") }
-                },
-            ) { jarak ->
-                LayarUtama(
-                    daftar = daftar,
-                    onKlikLaporan = { println("Klik ${it.judul}") },
-                    modifier = Modifier.padding(jarak),
-                )
+        Scaffold(
+            bottomBar = {
+                if (diTab) {
+                    NavigationBar {
+                        daftarTab.forEach { tab ->
+                            NavigationBarItem(
+                                selected = tujuan?.hasRoute(tab.rute::class) == true,
+                                onClick = { pindahTab(nav, tab.rute) },
+                                icon = { Text(tab.simbol) },
+                                label = { Text(tab.label) },
+                            )
+                        }
+                    }
+                }
+            },
+            floatingActionButton = {
+                if (tujuan?.hasRoute(RuteBeranda::class) == true) {
+                    ExtendedFloatingActionButton(onClick = { nav.navigate(RuteForm) }) { Text("Buat Laporan") }
+                }
+            },
+        ) { jarak ->
+            NavHost(
+                navController = nav,
+                startDestination = RuteBeranda,
+                modifier = Modifier.padding(jarak),
+            ) {
+                composable<RuteBeranda> {
+                    LayarUtama(daftar = daftar, onKlikLaporan = { nav.navigate(RuteDetail(it.id)) })
+                }
+                composable<RuteRiwayat> {
+                    LayarRiwayat(daftar = daftar, onKlikLaporan = { nav.navigate(RuteDetail(it.id)) })
+                }
+                composable<RuteProfil> {
+                    LayarProfil()
+                }
+                composable<RuteForm> {
+                    val formViewModel = viewModel { FormLaporanViewModel(penyimpananLaporan) }
+                    FormLaporanScreen(
+                        viewModel = formViewModel,
+                        onBatal = { nav.popBackStack() },
+                        selesai = { nav.popBackStack() },
+                    )
+                }
+                composable<RuteDetail> { entriDetail ->
+                    val rute = entriDetail.toRoute<RuteDetail>()
+                    val detailViewModel = viewModel(key = "detail-${rute.id}") {
+                        DetailViewModel(rute.id, penyimpananLaporan)
+                    }
+                    LayarDetail(viewModel = detailViewModel, onKembali = { nav.popBackStack() })
+                }
             }
         }
     }
