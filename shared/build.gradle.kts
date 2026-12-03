@@ -28,6 +28,8 @@ kotlin {
         androidMain.dependencies {
             implementation(libs.ktor.clientOkhttp)
             implementation(libs.sqldelight.androidDriver)
+            implementation(libs.androidx.activity.compose)
+            implementation(libs.androidx.core.ktx)
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.compose.uiTooling)
         }
