@@ -7,7 +7,11 @@ import androidx.compose.ui.ImageComposeScene
 import androidx.compose.ui.unit.Density
 import com.hanung.laporkampus.data.buatContohLaporan
 import com.hanung.laporkampus.data.jaringan.pesanUntuk
+import com.hanung.laporkampus.ai.AsistenGagal
+import com.hanung.laporkampus.ai.AsistenPalsu
 import com.hanung.laporkampus.data.PenyimpananLaporan
+import com.hanung.laporkampus.ui.asisten.AsistenViewModel
+import com.hanung.laporkampus.ui.asisten.LayarAsisten
 import com.hanung.laporkampus.data.Wadah
 import com.hanung.laporkampus.data.lokal.DriverFactory
 import com.hanung.laporkampus.ui.LayarUtama
@@ -80,6 +84,16 @@ suspend fun ambilSemua(pilihan: Set<String>) {
     }
     if (mau("riwayat")) simpanGambar("riwayat") {
         LayarRiwayat(daftar = contoh.daftar.value, onKlikLaporan = {})
+    }
+    if (mau("asisten")) {
+        val vm = AsistenViewModel(AsistenPalsu())
+        vm.minta("Stop kontak berasap", "Ada percikan api di stop kontak Labtek 3")
+        simpanGambar("asisten") { LayarAsisten(vm) }
+    }
+    if (mau("asisten-gagal")) {
+        val vm = AsistenViewModel(AsistenGagal())
+        vm.minta("Lampu mati", "Lampu kelas mati")
+        simpanGambar("asisten-gagal") { LayarAsisten(vm) }
     }
     if (mau("profil")) simpanGambar("profil") { LayarProfil() }
 }

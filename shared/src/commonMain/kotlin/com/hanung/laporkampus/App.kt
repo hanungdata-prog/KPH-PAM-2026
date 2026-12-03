@@ -21,6 +21,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.hanung.laporkampus.data.Wadah
 import com.hanung.laporkampus.ui.daftar.DaftarViewModel
+import com.hanung.laporkampus.navigasi.RuteAsisten
 import com.hanung.laporkampus.navigasi.RuteBeranda
 import com.hanung.laporkampus.navigasi.RuteDetail
 import com.hanung.laporkampus.navigasi.RuteForm
@@ -28,6 +29,8 @@ import com.hanung.laporkampus.navigasi.RuteProfil
 import com.hanung.laporkampus.navigasi.RuteRiwayat
 import com.hanung.laporkampus.navigasi.pindahTab
 import com.hanung.laporkampus.ui.LayarProfil
+import com.hanung.laporkampus.ui.asisten.AsistenViewModel
+import com.hanung.laporkampus.ui.asisten.LayarAsisten
 import com.hanung.laporkampus.ui.LayarRiwayat
 import com.hanung.laporkampus.ui.LayarUtama
 import com.hanung.laporkampus.ui.detail.DetailViewModel
@@ -40,6 +43,7 @@ private data class Tab(val label: String, val simbol: String, val rute: Any)
 private val daftarTab = listOf(
     Tab("Beranda", "🏠", RuteBeranda),
     Tab("Riwayat", "📋", RuteRiwayat),
+    Tab("Asisten", "🤖", RuteAsisten),
     Tab("Profil", "👤", RuteProfil),
 )
 
@@ -90,6 +94,10 @@ fun App() {
                 }
                 composable<RuteRiwayat> {
                     LayarRiwayat(daftar = daftar, onKlikLaporan = { nav.navigate(RuteDetail(it.id)) })
+                }
+                composable<RuteAsisten> {
+                    val asistenViewModel = viewModel { AsistenViewModel(Wadah.asisten) }
+                    LayarAsisten(viewModel = asistenViewModel)
                 }
                 composable<RuteProfil> {
                     LayarProfil()

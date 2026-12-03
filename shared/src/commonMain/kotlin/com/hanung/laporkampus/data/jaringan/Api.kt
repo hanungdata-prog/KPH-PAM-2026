@@ -24,10 +24,16 @@ const val ALAMAT_API = "https://jsonplaceholder.typicode.com"
 fun buatClient(): HttpClient = HttpClient {
     expectSuccess = true
     install(ContentNegotiation) {
-        json(Json { ignoreUnknownKeys = true })
+        json(
+            Json {
+                ignoreUnknownKeys = true
+                explicitNulls = false
+                encodeDefaults = true
+            },
+        )
     }
     install(HttpTimeout) {
-        requestTimeoutMillis = 15_000
+        requestTimeoutMillis = 30_000
     }
 }
 
