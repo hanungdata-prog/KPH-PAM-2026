@@ -7,15 +7,19 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
-class PenyimpananLaporan(awal: List<Laporan> = buatContohLaporan(20)) {
+class PenyimpananLaporan(awal: List<Laporan> = emptyList()) {
 
     private val _daftar = MutableStateFlow(awal)
     val daftar: StateFlow<List<Laporan>> = _daftar.asStateFlow()
 
-    fun tambah(judul: String, lokasi: String, deskripsi: String, waktu: Long) {
+    fun ganti(daftarBaru: List<Laporan>) {
+        _daftar.value = daftarBaru
+    }
+
+    fun tambahLaporan(laporan: Laporan) {
         _daftar.update { lama ->
             val idBaru = (lama.maxOfOrNull { it.id } ?: 0) + 1
-            lama + Laporan(idBaru, judul, lokasi, deskripsi, waktu)
+            listOf(laporan.copy(id = idBaru)) + lama
         }
     }
 

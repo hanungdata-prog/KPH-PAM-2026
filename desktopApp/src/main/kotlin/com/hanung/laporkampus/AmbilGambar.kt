@@ -5,7 +5,11 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.ImageComposeScene
 import androidx.compose.ui.unit.Density
+import com.hanung.laporkampus.data.buatContohLaporan
+import com.hanung.laporkampus.data.jaringan.pesanUntuk
 import com.hanung.laporkampus.data.penyimpananLaporan
+import com.hanung.laporkampus.ui.LayarUtama
+import com.hanung.laporkampus.ui.daftar.DaftarUiState
 import com.hanung.laporkampus.ui.LayarProfil
 import com.hanung.laporkampus.ui.LayarRiwayat
 import com.hanung.laporkampus.ui.detail.DetailViewModel
@@ -23,8 +27,8 @@ suspend fun simpanGambar(nama: String, isi: @Composable () -> Unit) {
         MaterialTheme { Surface { isi() } }
     }
     var gambar = scene.render(0)
-    repeat(5) { ke ->
-        delay(100)
+    repeat(10) { ke ->
+        delay(300)
         gambar = scene.render((ke + 1) * 500_000_000L)
     }
     val folder = File("gambar").apply { mkdirs() }
@@ -42,6 +46,13 @@ suspend fun ambilSemua(pilihan: Set<String>) {
     fun mau(nama: String) = pilihan.isEmpty() || nama in pilihan
 
     if (mau("beranda")) simpanGambar("beranda") { App() }
+    if (mau("daftar-error")) simpanGambar("daftar-error") {
+        LayarUtama(
+            state = DaftarUiState.Error(pesanUntuk(java.net.UnknownHostException("jsonplaceholder.typicode.com"))),
+            onKlikLaporan = {},
+            onCobaLagi = {},
+        )
+    }
     if (mau("form")) simpanGambar("form") {
         IsiFormLaporan(
             state = FormLaporanUiState(judul = "AC", lokasi = "GKU 2"),
@@ -49,6 +60,7 @@ suspend fun ambilSemua(pilihan: Set<String>) {
             onKirim = {}, onKosongkan = {}, onBatal = {},
         )
     }
+    if (penyimpananLaporan.daftar.value.isEmpty()) penyimpananLaporan.ganti(buatContohLaporan(20))
     if (mau("detail")) simpanGambar("detail") {
         LayarDetail(viewModel = DetailViewModel(3, penyimpananLaporan), onKembali = {})
     }

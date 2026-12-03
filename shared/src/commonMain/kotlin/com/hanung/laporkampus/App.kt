@@ -19,6 +19,8 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.hanung.laporkampus.data.penyimpananLaporan
+import com.hanung.laporkampus.data.sumberLaporan
+import com.hanung.laporkampus.ui.daftar.DaftarViewModel
 import com.hanung.laporkampus.navigasi.RuteBeranda
 import com.hanung.laporkampus.navigasi.RuteDetail
 import com.hanung.laporkampus.navigasi.RuteForm
@@ -77,7 +79,13 @@ fun App() {
                 modifier = Modifier.padding(jarak),
             ) {
                 composable<RuteBeranda> {
-                    LayarUtama(daftar = daftar, onKlikLaporan = { nav.navigate(RuteDetail(it.id)) })
+                    val daftarViewModel = viewModel { DaftarViewModel(sumberLaporan, penyimpananLaporan) }
+                    val state by daftarViewModel.state.collectAsStateWithLifecycle()
+                    LayarUtama(
+                        state = state,
+                        onKlikLaporan = { nav.navigate(RuteDetail(it.id)) },
+                        onCobaLagi = daftarViewModel::muat,
+                    )
                 }
                 composable<RuteRiwayat> {
                     LayarRiwayat(daftar = daftar, onKlikLaporan = { nav.navigate(RuteDetail(it.id)) })
@@ -86,7 +94,7 @@ fun App() {
                     LayarProfil()
                 }
                 composable<RuteForm> {
-                    val formViewModel = viewModel { FormLaporanViewModel(penyimpananLaporan) }
+                    val formViewModel = viewModel { FormLaporanViewModel(sumberLaporan, penyimpananLaporan) }
                     FormLaporanScreen(
                         viewModel = formViewModel,
                         onBatal = { nav.popBackStack() },

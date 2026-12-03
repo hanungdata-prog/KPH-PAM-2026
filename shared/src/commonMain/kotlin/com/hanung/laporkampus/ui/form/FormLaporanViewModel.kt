@@ -1,12 +1,15 @@
 package com.hanung.laporkampus.ui.form
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.hanung.laporkampus.data.PenyimpananLaporan
+import com.hanung.laporkampus.data.SumberLaporan
+import com.hanung.laporkampus.data.jaringan.pesanUntuk
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
-import kotlin.time.Clock
 
 data class FormLaporanUiState(
     val judul: String = "",
@@ -23,6 +26,7 @@ data class FormLaporanUiState(
 }
 
 class FormLaporanViewModel(
+    private val sumber: SumberLaporan,
     private val penyimpanan: PenyimpananLaporan,
 ) : ViewModel() {
 
@@ -40,12 +44,21 @@ class FormLaporanViewModel(
     fun kirim() {
         val sekarang = _state.value
         if (!sekarang.bisaKirim) return
-        penyimpanan.tambah(
-            judul = sekarang.judul.trim(),
-            lokasi = sekarang.lokasi.trim(),
-            deskripsi = sekarang.deskripsi.trim(),
-            waktu = Clock.System.now().toEpochMilliseconds(),
-        )
-        _state.value = FormLaporanUiState(pesan = "Laporan terkirim", terkirim = true)
+        _state.update { it.copy(sedangKirim = true, pesan = null) }
+        viewModelScope.launch {
+            try {
+                val laporan = sumber.kirim(
+                    judul = sekarang.judul.trim(),
+                    lokasi = sekarang.lokasi.trim(),
+                    deskripsi = sekarang.deskripsi.trim(),
+                )
+                penyimpanan.tambahLaporan(laporan)
+                _state.value = FormLaporanUiState(pesan = PESAN_TERKIRIM, terkirim = true)
+            } catch (galat: Exception) {
+                _state.update { it.copy(sedangKirim = false, pesan = pesanUntuk(galat)) }
+            }
+        }
     }
 }
+
+const val PESAN_TERKIRIM = "Laporan terkirim"

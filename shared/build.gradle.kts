@@ -25,6 +25,7 @@ kotlin {
 
     sourceSets {
         androidMain.dependencies {
+            implementation(libs.ktor.clientOkhttp)
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.compose.uiTooling)
         }
@@ -40,6 +41,12 @@ kotlin {
             implementation(libs.kotlinx.coroutinesCore)
             implementation(libs.navigation.compose)
             implementation(libs.kotlinx.serializationJson)
+            implementation(libs.ktor.clientCore)
+            implementation(libs.ktor.clientContentNegotiation)
+            implementation(libs.ktor.serializationKotlinxJson)
+        }
+        jvmMain.dependencies {
+            implementation(libs.ktor.clientOkhttp)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

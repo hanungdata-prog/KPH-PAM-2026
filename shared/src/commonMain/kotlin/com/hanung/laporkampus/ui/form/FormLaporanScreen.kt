@@ -25,7 +25,7 @@ fun FormLaporanScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     LaunchedEffect(state.terkirim) {
-        if (state.terkirim) selesai()
+        if (state.terkirim && state.pesan == PESAN_TERKIRIM) selesai()
     }
     IsiFormLaporan(
         state = state,
