@@ -10,11 +10,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
-import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.navArgument
+import androidx.navigation.toRoute
+import kotlinx.serialization.Serializable
+
+@Serializable
+object RuteDaftarItem
+
+@Serializable
+data class RuteDetailItem(val itemId: Int)
 
 private data class Item(val id: Int, val nama: String)
 
@@ -28,14 +34,11 @@ private val daftarItem = listOf(
 fun Handson2Screen() {
     val navController = rememberNavController()
 
-    NavHost(navController = navController, startDestination = "home") {
-        composable("home") { HomeListScreen(navController) }
-        composable(
-            route = "detail/{itemId}",
-            arguments = listOf(navArgument("itemId") { type = NavType.IntType })
-        ) { backStackEntry ->
-            val itemId = backStackEntry.savedStateHandle.get<Int>("itemId") ?: -1
-            DetailItemScreen(navController, itemId)
+    NavHost(navController = navController, startDestination = RuteDaftarItem) {
+        composable<RuteDaftarItem> { HomeListScreen(navController) }
+        composable<RuteDetailItem> { backStackEntry ->
+            val rute = backStackEntry.toRoute<RuteDetailItem>()
+            DetailItemScreen(navController, rute.itemId)
         }
     }
 }
@@ -46,7 +49,7 @@ private fun HomeListScreen(navController: NavHostController) {
         Text("Daftar Item")
         Spacer(modifier = Modifier.height(8.dp))
         daftarItem.forEach { item ->
-            Button(onClick = { navController.navigate("detail/${item.id}") }) {
+            Button(onClick = { navController.navigate(RuteDetailItem(item.id)) }) {
                 Text(item.nama)
             }
             Spacer(modifier = Modifier.height(4.dp))
