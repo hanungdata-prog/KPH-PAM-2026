@@ -8,7 +8,9 @@ import androidx.compose.ui.unit.Density
 import com.hanung.laporkampus.data.buatContohLaporan
 import com.hanung.laporkampus.data.jaringan.pesanUntuk
 import com.hanung.laporkampus.ai.AsistenGagal
-import com.hanung.laporkampus.ai.AsistenPalsu
+import com.hanung.laporkampus.ui.asisten.AsistenUiState
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeout
 import com.hanung.laporkampus.data.PenyimpananLaporan
 import com.hanung.laporkampus.ui.asisten.AsistenViewModel
 import com.hanung.laporkampus.ui.asisten.LayarAsisten
@@ -86,14 +88,24 @@ suspend fun ambilSemua(pilihan: Set<String>) {
         LayarRiwayat(daftar = contoh.daftar.value, onKlikLaporan = {})
     }
     if (mau("asisten")) {
-        val vm = AsistenViewModel(AsistenPalsu())
-        vm.minta("Stop kontak berasap", "Ada percikan api di stop kontak Labtek 3")
-        simpanGambar("asisten") { LayarAsisten(vm) }
+        val vm = AsistenViewModel(Wadah.asisten)
+        val judul = "Stop kontak berasap"
+        val deskripsi = "Ada percikan api di stop kontak Labtek 3"
+        for (coba in 1..8) {
+            vm.minta(judul, deskripsi)
+            withTimeout(10_000) { vm.state.first { it is AsistenUiState.Memuat } }
+            withTimeout(60_000) { vm.state.first { it is AsistenUiState.Saran || it is AsistenUiState.Gagal } }
+            if (vm.state.value is AsistenUiState.Saran) break
+            println("Percobaan $coba gagal, ulang lagi")
+            delay(10_000)
+        }
+        println("Asisten: ${vm.state.value}")
+        simpanGambar("asisten") { LayarAsisten(vm, judulAwal = judul, deskripsiAwal = deskripsi) }
     }
     if (mau("asisten-gagal")) {
         val vm = AsistenViewModel(AsistenGagal())
         vm.minta("Lampu mati", "Lampu kelas mati")
-        simpanGambar("asisten-gagal") { LayarAsisten(vm) }
+        simpanGambar("asisten-gagal") { LayarAsisten(vm, judulAwal = "Lampu mati", deskripsiAwal = "Lampu kelas mati") }
     }
     if (mau("profil")) simpanGambar("profil") { LayarProfil() }
 }

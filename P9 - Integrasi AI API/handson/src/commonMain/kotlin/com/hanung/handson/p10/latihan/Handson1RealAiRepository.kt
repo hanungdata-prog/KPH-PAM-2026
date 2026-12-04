@@ -19,6 +19,7 @@ import com.hanung.handson.p10.GEMINI_BASE_URL
 import com.hanung.handson.p10.GEMINI_MODEL
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
+import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.request.header
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
@@ -49,6 +50,11 @@ class RealAiRepository(
     private val client: HttpClient = HttpClient {
         install(ContentNegotiation) {
             json(Json { ignoreUnknownKeys = true })
+        }
+        // gemini-2.5-flash bisa lebih dari 10 detik, batas bawaan engine terlalu pendek
+        install(HttpTimeout) {
+            requestTimeoutMillis = 60_000
+            socketTimeoutMillis = 60_000
         }
     }
 ) : AiRepository {

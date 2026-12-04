@@ -22,10 +22,15 @@ import com.hanung.laporkampus.ai.SaranLaporan
 import com.hanung.laporkampus.ui.form.KolomTeks
 
 @Composable
-fun LayarAsisten(viewModel: AsistenViewModel, modifier: Modifier = Modifier) {
+fun LayarAsisten(
+    viewModel: AsistenViewModel,
+    modifier: Modifier = Modifier,
+    judulAwal: String = "",
+    deskripsiAwal: String = "",
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    var judul by rememberSaveable { mutableStateOf("") }
-    var deskripsi by rememberSaveable { mutableStateOf("") }
+    var judul by rememberSaveable { mutableStateOf(judulAwal) }
+    var deskripsi by rememberSaveable { mutableStateOf(deskripsiAwal) }
 
     Column(
         modifier = modifier.fillMaxSize().padding(16.dp),

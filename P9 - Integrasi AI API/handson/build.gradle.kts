@@ -8,6 +8,26 @@ plugins {
     alias(libs.plugins.kotlinSerialization)
 }
 
+val buatKunciRahasia = tasks.register("buatKunciRahasia") {
+    val keluaran = layout.buildDirectory.dir("generated/kunci/kotlin")
+    val kunci = providers.fileContents(rootProject.layout.projectDirectory.file("local.properties")).asText
+        .map { isi ->
+            isi.lines()
+                .firstOrNull { it.substringBefore("=").trim() == "GEMINI_API_KEY" }
+                ?.substringAfter("=")
+                ?.trim()
+                .orEmpty()
+        }
+        .orElse("")
+    inputs.property("kunci", kunci)
+    outputs.dir(keluaran)
+    doLast {
+        val berkas = keluaran.get().file("com/hanung/handson/p10/KunciRahasia.kt").asFile
+        berkas.parentFile.mkdirs()
+        berkas.writeText("package com.hanung.handson.p10\n\nconst val GEMINI_API_KEY = \"${kunci.get()}\"\n")
+    }
+}
+
 kotlin {
     jvm()
 
@@ -21,6 +41,9 @@ kotlin {
     }
 
     sourceSets {
+        commonMain {
+            kotlin.srcDir(buatKunciRahasia)
+        }
         commonMain.dependencies {
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)

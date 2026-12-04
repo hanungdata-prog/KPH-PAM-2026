@@ -24,6 +24,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.hanung.handson.p10.GEMINI_API_KEY
 import com.hanung.handson.p10.MockAiRepository
 import kotlinx.coroutines.launch
 
@@ -35,7 +36,7 @@ fun Handson3Screen() {
     var input by remember { mutableStateOf("") }
     var isLoading by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
-    val repository = remember { MockAiRepository() }
+    val repository = remember { if (GEMINI_API_KEY.isBlank()) MockAiRepository() else RealAiRepository() }
 
     Column(modifier = Modifier.padding(16.dp)) {
         LazyColumn(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
