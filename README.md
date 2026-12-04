@@ -9,23 +9,23 @@ LaporKampus adalah aplikasi untuk melaporkan kerusakan fasilitas kampus, misalny
 
 ## Isi repository
 
+Tiap pertemuan punya folder sendiri. Isinya proyek Gradle LaporKampus sesuai keadaan tugas praktikum minggu itu, ditambah latihan dan hands-on minggu itu.
+
 | Folder | Isi |
 | --- | --- |
-| `shared` | Kode utama LaporKampus yang dipakai bersama Android dan desktop |
-| `androidApp` | Pembuka aplikasi untuk Android |
-| `desktopApp` | Pembuka aplikasi untuk desktop, plus tugas `ambilGambar` untuk screenshot |
-| `latihan` | Latihan console tiap minggu (coroutine, flow, koleksi, json, dan lain-lain) |
-| `handson` | Hands-on P1 sampai P11 dari dosen, sudah dipindah ke versi library yang sama |
+| [`P1 - Pengenalan MK dan Setup Environment`](<P1 - Pengenalan MK dan Setup Environment>) | Tugas minggu 1, hands-on |
+| [`P2 - Advanced Kotlin Coroutines Flow`](<P2 - Advanced Kotlin Coroutines Flow>) | Tugas minggu 2, latihan console, hands-on |
+| [`P3 - Compose Multiplatform Basics`](<P3 - Compose Multiplatform Basics>) | Tugas minggu 3, latihan console, hands-on |
+| [`P4 - State Management MVVM`](<P4 - State Management MVVM>) | Tugas minggu 4, latihan console, hands-on |
+| [`P5 - Navigasi Antar Layar`](<P5 - Navigasi Antar Layar>) | Tugas minggu 5, hands-on |
+| [`P6 - Networking REST API`](<P6 - Networking REST API>) | Tugas minggu 6, latihan console, hands-on |
+| [`P7 - Local Data Storage`](<P7 - Local Data Storage>) | Tugas minggu 7, latihan console, hands-on |
+| [`P8 - Platform Specific Features`](<P8 - Platform Specific Features>) | Tugas minggu 8, latihan console, hands-on |
+| [`P9 - Integrasi AI API`](<P9 - Integrasi AI API>) | Tugas minggu 9, latihan console, hands-on |
+| [`P10 - Testing dan DI`](<P10 - Testing dan DI>) | Tugas minggu 10, latihan console, hands-on |
 | `gambar` | Screenshot aplikasi |
 
-## Cara menjalankan
-
-- Desktop: `./gradlew :desktopApp:run`
-- Android: `./gradlew :androidApp:installDebug`
-- Test LaporKampus: `./gradlew :shared:jvmTest`
-- Latihan console: `./gradlew :latihan:run --args="p2-coroutine"` (nama latihan lain muncul kalau `--args` dikosongkan)
-- Menu hands-on: `./gradlew :handson:run`
-- Test hands-on P11 dan coverage: `./gradlew :handson:jvmTest :handson:koverLogJvm`
+Di dalam tiap folder ada `shared` (kode utama LaporKampus), `androidApp`, `desktopApp`, lalu `latihan` dan `handson` kalau minggu itu ada. Cara menjalankannya ada di README masing-masing folder. Versi paling lengkap ada di folder P10.
 
 ## Fitur per minggu
 
@@ -55,7 +55,7 @@ Asisten (RuteAsisten)
 Profil (RuteProfil)
 ```
 
-Semua rute ada di `shared/src/commonMain/kotlin/com/hanung/laporkampus/navigasi/Rute.kt`. Rute detail membawa `id` laporan, jadi layar detail tahu laporan mana yang harus dibuka.
+Semua rute ada di `P10 - Testing dan DI/shared/src/commonMain/kotlin/com/hanung/laporkampus/navigasi/Rute.kt`. Rute detail membawa `id` laporan, jadi layar detail tahu laporan mana yang harus dibuka.
 
 ## Alamat API
 
@@ -67,7 +67,7 @@ Semua rute ada di `shared/src/commonMain/kotlin/com/hanung/laporkampus/navigasi/
 Kunci API tidak ditaruh di kode dan tidak ikut di-commit. Cara memasangnya:
 
 1. Buat kunci di Google AI Studio.
-2. Buka file `local.properties` di folder utama project (file ini sudah ada di `.gitignore`).
+2. Buka file `local.properties` di folder P9 atau P10 (file ini sudah ada di `.gitignore`).
 3. Tambahkan satu baris: nama `GEMINI_API_KEY`, tanda sama dengan, lalu kuncinya.
 4. Build ulang. Tugas Gradle `buatKunciRahasia` akan membaca baris itu dan membuat file Kotlin di folder `build`, jadi kuncinya tidak pernah masuk ke folder `src`.
 
@@ -75,7 +75,7 @@ Kalau kunci belum diisi, layar Asisten tetap bisa dicoba karena ada `AsistenPals
 
 ## Screenshot
 
-Screenshot dibuat dari versi desktop dengan `./gradlew :desktopApp:ambilGambar`.
+Screenshot dibuat dari versi desktop P10 dengan `./gradlew :desktopApp:ambilGambar`.
 
 | Beranda | Daftar gagal dimuat | Mode offline |
 | --- | --- | --- |
@@ -95,4 +95,4 @@ Screenshot dibuat dari versi desktop dengan `./gradlew :desktopApp:ambilGambar`.
 
 ## Test
 
-Ada 13 test di modul `shared`: cek tombol kirim (`BisaKirimTest`), ViewModel form dan asisten, sumber resep palsu, UI test form, dan modul Koin. Di modul `handson` ada 8 test untuk P11 (Counter, SessionLogger dengan jam palsu, dan modul Koin), dengan line coverage 100% untuk kelas yang dites.
+Di folder P10 ada 13 test di modul `shared`: cek tombol kirim (`BisaKirimTest`), ViewModel form dan asisten, sumber resep palsu, UI test form, dan modul Koin. Di modul `handson` P10 ada 8 test (Counter, SessionLogger dengan jam palsu, dan modul Koin), dengan line coverage 100% untuk kelas yang dites.
