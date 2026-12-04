@@ -35,12 +35,12 @@ import com.hanung.laporkampus.ui.detail.LayarDetail
 import com.hanung.laporkampus.ui.form.FormLaporanScreen
 import com.hanung.laporkampus.ui.form.FormLaporanViewModel
 
-private data class Tab(val label: String, val simbol: String, val rute: Any)
+private data class Tab(val label: String, val rute: Any)
 
 private val daftarTab = listOf(
-    Tab("Beranda", "🏠", RuteBeranda),
-    Tab("Riwayat", "📋", RuteRiwayat),
-    Tab("Profil", "👤", RuteProfil),
+    Tab("Beranda", RuteBeranda),
+    Tab("Riwayat", RuteRiwayat),
+    Tab("Profil", RuteProfil),
 )
 
 @Composable
@@ -61,8 +61,7 @@ fun App() {
                             NavigationBarItem(
                                 selected = tujuan?.hasRoute(tab.rute::class) == true,
                                 onClick = { pindahTab(nav, tab.rute) },
-                                icon = { Text(tab.simbol) },
-                                label = { Text(tab.label) },
+                                icon = { Text(tab.label) },
                             )
                         }
                     }

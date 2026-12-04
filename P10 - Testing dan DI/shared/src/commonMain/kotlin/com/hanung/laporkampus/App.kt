@@ -44,13 +44,13 @@ import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 
-private data class Tab(val label: String, val simbol: String, val rute: Any)
+private data class Tab(val label: String, val rute: Any)
 
 private val daftarTab = listOf(
-    Tab("Beranda", "🏠", RuteBeranda),
-    Tab("Riwayat", "📋", RuteRiwayat),
-    Tab("Asisten", "🤖", RuteAsisten),
-    Tab("Profil", "👤", RuteProfil),
+    Tab("Beranda", RuteBeranda),
+    Tab("Riwayat", RuteRiwayat),
+    Tab("Asisten", RuteAsisten),
+    Tab("Profil", RuteProfil),
 )
 
 @Composable
@@ -80,8 +80,7 @@ fun IsiAplikasi() {
                         NavigationBarItem(
                             selected = tujuan?.hasRoute(tab.rute::class) == true,
                             onClick = { pindahTab(nav, tab.rute) },
-                            icon = { Text(tab.simbol) },
-                            label = { Text(tab.label) },
+                            icon = { Text(tab.label) },
                         )
                     }
                 }
