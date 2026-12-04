@@ -20,3 +20,7 @@ Diambil dari versi desktop.
 ![kosongkan-benar](gambar/kosongkan-benar.png)
 ![kosongkan-salah](gambar/kosongkan-salah.png)
 ![pesan-galat-judul](gambar/pesan-galat-judul.png)
+
+Android, form diisi lalu layar diputar. Isinya tetap ada karena rememberSaveable.
+
+![rotasi-android](gambar/rotasi-android.png)

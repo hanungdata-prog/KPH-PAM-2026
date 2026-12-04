@@ -17,3 +17,7 @@ Jalankan dari folder ini.
 Diambil dari versi desktop.
 
 ![aplikasi](gambar/aplikasi.png)
+
+Versi Android di emulator Pixel_8.
+
+![android](gambar/android.png)
