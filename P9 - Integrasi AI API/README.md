@@ -12,3 +12,19 @@ Jalankan dari folder ini.
 - Android: `./gradlew :androidApp:installDebug`
 - Latihan console: `./gradlew :latihan:run --args="p9-asisten"` 
 - Menu hands-on: `./gradlew :handson:run`
+
+## Tangkapan layar
+
+Diambil dari versi desktop.
+
+![asisten-gagal](gambar/asisten-gagal.png)
+![asisten](gambar/asisten.png)
+![beranda](gambar/beranda.png)
+![chat-handson](gambar/chat-handson.png)
+![daftar-error](gambar/daftar-error.png)
+![detail-kosong](gambar/detail-kosong.png)
+![detail](gambar/detail.png)
+![form](gambar/form.png)
+![offline](gambar/offline.png)
+![profil](gambar/profil.png)
+![riwayat](gambar/riwayat.png)
