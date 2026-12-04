@@ -22,3 +22,8 @@ Diambil dari versi desktop.
 ![form](gambar/form.png)
 ![profil](gambar/profil.png)
 ![riwayat](gambar/riwayat.png)
+
+Uji di emulator Android Pixel_8, buka Detail laporan 7 lalu Kembali balik ke daftar.
+
+![detail-7-android](gambar/detail-7-android.png)
+![kembali-android](gambar/kembali-android.png)
