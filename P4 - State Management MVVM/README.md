@@ -12,3 +12,11 @@ Jalankan dari folder ini.
 - Android: `./gradlew :androidApp:installDebug`
 - Latihan console: `./gradlew :latihan:run --args="p4-stateflow"` 
 - Menu hands-on: `./gradlew :handson:run`
+
+## Tangkapan layar
+
+Diambil dari versi desktop.
+
+![kosongkan-benar](gambar/kosongkan-benar.png)
+![kosongkan-salah](gambar/kosongkan-salah.png)
+![pesan-galat-judul](gambar/pesan-galat-judul.png)
