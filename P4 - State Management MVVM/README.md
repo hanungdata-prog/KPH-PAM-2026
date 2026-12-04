@@ -1,0 +1,14 @@
+# P4 - State Management MVVM
+
+LaporKampus sampai tugas praktikum minggu 4. Yang ditambahkan minggu ini: Form laporan dengan state hoisting, `ViewModel`, dan `StateFlow`.
+
+Hands-on minggu ini ada di modul `handson`, latihan console di modul `latihan`.
+
+## Cara menjalankan
+
+Jalankan dari folder ini.
+
+- Desktop: `./gradlew :desktopApp:run`
+- Android: `./gradlew :androidApp:installDebug`
+- Latihan console: `./gradlew :latihan:run --args="p4-stateflow"` 
+- Menu hands-on: `./gradlew :handson:run`
